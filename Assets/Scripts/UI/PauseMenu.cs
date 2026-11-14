@@ -19,7 +19,8 @@ namespace QuarantineZone
         {
             var kb = Keyboard.current;
             if (kb == null || !kb.escapeKey.wasPressedThisFrame) return;
-            if (hud != null && hud.NoteOpen) return;
+            if (hud != null && (hud.NoteOpen || hud.NoteClosedThisFrame)) return;
+            if (InventoryUI.IsOpen) return;
             if (hud != null && hud.levelCompletePanel != null && hud.levelCompletePanel.activeSelf) return;
             if (paused) Resume(); else Pause();
         }

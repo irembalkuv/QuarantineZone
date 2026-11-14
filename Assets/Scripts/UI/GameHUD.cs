@@ -71,7 +71,7 @@ namespace QuarantineZone
                 else ammoText.text = weapons.IsReloading ? "RELOADING..." : weapons.ammoInMag + " / " + weapons.reserveAmmo;
             }
             if (inventory && itemsText)
-                itemsText.text = "Bandage x" + inventory.bandages + "   Throwables x" + inventory.Throwables;
+                itemsText.text = "Bandage x" + inventory.bandages + "   Throwables x" + inventory.Throwables + "   [Tab] Inventory";
 
             if (controller && noiseIcon && noiseSprites != null && noiseSprites.Length >= 4)
             {
@@ -150,11 +150,14 @@ namespace QuarantineZone
         public void CloseNote()
         {
             noteOpen = false;
+            noteClosedFrame = Time.frameCount;
             if (notePanel) notePanel.SetActive(false);
-            Time.timeScale = 1f;
+            Time.timeScale = InventoryUI.IsOpen ? 0f : 1f;   // reading from the inventory keeps it paused
         }
 
         public bool NoteOpen { get { return noteOpen; } }
+        int noteClosedFrame = -1;
+        public bool NoteClosedThisFrame { get { return noteClosedFrame == Time.frameCount; } }
 
         public void ShowLevelComplete()
         {

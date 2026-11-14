@@ -53,7 +53,7 @@ namespace QuarantineZone
             Select(WeaponType.Pistol);
         }
 
-        void Select(WeaponType w)
+        public void Select(WeaponType w)
         {
             if (IsReloading) return;
             Current = w;

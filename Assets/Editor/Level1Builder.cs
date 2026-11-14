@@ -314,7 +314,7 @@ namespace QuarantineZone.EditorTools
             Btn("Start", canvas.transform, "ui_button_start", "ui_button_start_hover", new Vector2(0f, 0.5f), new Vector2(220, -120), new Vector2(420, 92), menu.StartGame).GetComponent<RectTransform>().pivot = new Vector2(0f, 0.5f);
             Btn("Options", canvas.transform, "ui_button_options", "ui_button_options_hover", new Vector2(0f, 0.5f), new Vector2(220, -235), new Vector2(420, 92), menu.OpenOptions).GetComponent<RectTransform>().pivot = new Vector2(0f, 0.5f);
             Btn("Exit", canvas.transform, "ui_button_exit", "ui_button_exit_hover", new Vector2(0f, 0.5f), new Vector2(220, -350), new Vector2(420, 92), menu.ExitGame).GetComponent<RectTransform>().pivot = new Vector2(0f, 0.5f);
-            Txt("Controls", canvas.transform, "WASD move   ·   Shift run   ·   C crouch   ·   F flashlight   ·   E interact   ·   G throw   ·   1 knife / 2 pistol   ·   R reload   ·   H bandage   ·   Esc pause",
+            Txt("Controls", canvas.transform, "WASD move   ·   Shift run   ·   C crouch   ·   F flashlight   ·   E interact   ·   G throw   ·   1 knife / 2 pistol   ·   R reload   ·   H bandage   ·   Tab inventory   ·   Esc pause",
                 fUI, 24, new Color(0.8f, 0.8f, 0.75f, 0.8f), new Vector2(0.5f, 0f), new Vector2(0, 40), new Vector2(1800, 40), TextAnchor.MiddleCenter);
 
             // options panel
@@ -605,14 +605,14 @@ namespace QuarantineZone.EditorTools
             var camData = cam.GetUniversalAdditionalCameraData(); camData.renderPostProcessing = true;
 
             // flashlight
-            var flGo = new GameObject("Flashlight"); flGo.transform.SetParent(camRoot.transform, false); flGo.transform.localPosition = new Vector3(0.15f, -0.1f, 0.1f);
+            var flGo = new GameObject("Flashlight"); flGo.transform.SetParent(camRoot.transform, false); flGo.transform.localPosition = new Vector3(0.05f, -0.05f, 0.6f); // in front of the weapon so it does not over-light it
             var spot = flGo.AddComponent<Light>(); spot.type = LightType.Spot; spot.range = 26f; spot.spotAngle = 55f; spot.innerSpotAngle = 25f;
             spot.intensity = 14f; spot.color = new Color(1f, 0.95f, 0.85f); spot.shadows = LightShadows.Soft; spot.enabled = true;
 
             // weapons (attached to the camera)
             var holder = new GameObject("Weapons"); holder.transform.SetParent(camRoot.transform, false);
             var pistol = Place("Weapons", "weapon_pistol", Vector3.zero, 0f, holder.transform, false);
-            pistol.isStatic = false; pistol.transform.localPosition = new Vector3(0.17f, -0.2f, 0.42f); pistol.transform.localRotation = Quaternion.Euler(0f, 180f, 0f) * Model("Weapons", "weapon_pistol").transform.localRotation;
+            pistol.isStatic = false; pistol.transform.localPosition = new Vector3(0.15f, -0.15f, 0.34f); pistol.transform.localScale = Vector3.one * 1.2f; pistol.transform.localRotation = Quaternion.Euler(2f, 176f, 0f) * Model("Weapons", "weapon_pistol").transform.localRotation;
             SetMat(pistol, "Assets/Materials/weapons/mat_weapon_pistol.mat");
             var knife = Place("Weapons", "weapon_knife", Vector3.zero, 0f, holder.transform, false);
             knife.isStatic = false; knife.transform.localPosition = new Vector3(0.22f, -0.22f, 0.38f); knife.transform.localRotation = Quaternion.Euler(-10f, 165f, -15f) * Model("Weapons", "weapon_knife").transform.localRotation;
@@ -722,6 +722,18 @@ namespace QuarantineZone.EditorTools
             Btn("Play Again", dp.transform, "ui_button_retry", "ui_button_retry_hover", new Vector2(0.5f, 0f), new Vector2(-200, 90), new Vector2(360, 80), hud.RestartLevel);
             Btn("Main Menu", dp.transform, "ui_button_mainmenu", "ui_button_mainmenu_hover", new Vector2(0.5f, 0f), new Vector2(200, 90), new Vector2(360, 80), hud.GoToMainMenu);
             hud.levelCompletePanel = done.gameObject;
+
+            // inventory (Tab) - layout is created at runtime by InventoryUI
+            var inv = canvas.gameObject.AddComponent<InventoryUI>();
+            inv.inventory = hud.inventory; inv.weapons = hud.weapons; inv.flashlight = hud.flashlight; inv.hud = hud;
+            inv.titleFont = fTitle; inv.bodyFont = fUI;
+            inv.panelSprite = S("ui_panel_inventory"); inv.slotSprite = S("ui_inventory_slot"); inv.slotSelectedSprite = S("ui_inventory_slot_selected");
+            inv.buttonSprite = S("ui_button_normal"); inv.buttonHoverSprite = S("ui_button_hover");
+            inv.iconKnife = S("icon_weapon_knife"); inv.iconPistol = S("icon_weapon_pistol"); inv.iconBandage = S("icon_bandage");
+            inv.iconBottle = S("icon_bottle"); inv.iconCan = S("icon_can"); inv.iconBattery = S("icon_battery"); inv.iconNote = S("icon_note");
+            inv.uiSource = hud.uiSource; inv.openClip = Clip("ui_inventory_open"); inv.clickClip = Clip("ui_click");
+            // keep the note panel above the inventory panel (inventory root is created as last child at runtime)
+            note.gameObject.AddComponent<Canvas>().overrideSorting = true; note.GetComponent<Canvas>().sortingOrder = 20; note.gameObject.AddComponent<GraphicRaycaster>();
 
             // pause
             var pauseRoot = FullImg("Pause Panel", root, null, new Color(0f, 0f, 0f, 0.7f));

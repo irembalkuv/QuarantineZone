@@ -47,12 +47,14 @@ namespace QuarantineZone
                 case PickupType.Bandage: inv.bandages += amount; msg = "+" + amount + " Bandage  (H to use)"; break;
                 case PickupType.PistolAmmo: weapons.AddAmmo(amount); msg = "+" + amount + " pistol rounds"; break;
                 case PickupType.Battery:
-                    if (light != null && !light.Recharge(100f)) { if (hud) hud.ShowMessage("Flashlight battery is full"); return; }
-                    msg = "Flashlight recharged"; break;
+                    // use it right away if the flashlight is low, otherwise keep it in the inventory
+                    if (light != null && light.Battery < light.maxBattery * 0.5f) { light.Recharge(light.maxBattery); msg = "Flashlight recharged"; }
+                    else { inv.batteries += amount; msg = "+1 Battery  (Tab - inventory)"; }
+                    break;
                 case PickupType.Bottle: inv.bottles += amount; msg = "+1 Bottle  (G to throw)"; break;
                 case PickupType.Can: inv.cans += amount; msg = "+1 Can  (G to throw)"; break;
                 case PickupType.Note:
-                    inv.notesFound++;
+                    inv.AddNote(noteTitle, noteText);
                     if (hud) hud.ShowNote(noteTitle, noteText);
                     break;
             }
