@@ -1,2 +1,12 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# GitHub language bar: Unity layout/serialized files are not source code
+*.wlt linguist-vendored
+Assets/TutorialInfo/** linguist-vendored
+*.unity linguist-generated
+*.prefab linguist-generated
+*.asset linguist-generated
+*.mat linguist-generated
+*.controller linguist-generated
+*.meta linguist-generated
