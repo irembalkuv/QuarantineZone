@@ -149,6 +149,7 @@ namespace QuarantineZone
 
         public void CloseNote()
         {
+            WeaponController.BlockInput();
             noteOpen = false;
             noteClosedFrame = Time.frameCount;
             if (notePanel) notePanel.SetActive(false);

@@ -83,6 +83,7 @@ namespace QuarantineZone
 
         public void Close()
         {
+            WeaponController.BlockInput();
             IsOpen = false;
             root.SetActive(false);
             Time.timeScale = 1f;
@@ -233,21 +234,23 @@ namespace QuarantineZone
             // the panel sprite already has the "INVENTORY" title printed on it
             MakeText(p, "Tab / Esc - close", bodyFont, 24, new Color(0.75f, 0.75f, 0.7f), new Vector2(0.5f, 0f), new Vector2(0, 40), new Vector2(600, 36), TextAnchor.MiddleCenter);
 
-            // slots: 3 x 2 grid on the left
+            // GDD: 8 inventory slots (4 x 2). Level 1 uses 6 of them; the last two stay empty
             var items = new[] { Item.Knife, Item.Pistol, Item.Bandage, Item.Bottle, Item.Can, Item.Battery };
             var icons = new[] { iconKnife, iconPistol, iconBandage, iconBottle, iconCan, iconBattery };
+            for (int i = 6; i < 8; i++)
+                MakeImage(p, slotSprite, c, new Vector2(-600 + (i % 4) * 165, 175 - (i / 4) * 165), new Vector2(150, 150)).color = new Color(1f, 1f, 1f, 0.45f);
             for (int i = 0; i < items.Length; i++)
             {
-                int col = i % 3, row = i / 3;
-                var pos = new Vector2(-560 + col * 190, 170 - row * 190);
-                var bg = MakeImage(p, slotSprite, c, pos, new Vector2(170, 170));
+                int col = i % 4, row = i / 4;
+                var pos = new Vector2(-600 + col * 165, 175 - row * 165);
+                var bg = MakeImage(p, slotSprite, c, pos, new Vector2(150, 150));
                 bg.raycastTarget = true;
                 var btn = bg.gameObject.AddComponent<Button>(); btn.targetGraphic = bg;
                 var item = items[i];
                 btn.onClick.AddListener(() => Select(item));
-                var icon = MakeImage(bg.transform, icons[i], c, new Vector2(0, 8), new Vector2(110, 110));
+                var icon = MakeImage(bg.transform, icons[i], c, new Vector2(0, 8), new Vector2(96, 96));
                 icon.preserveAspect = true;
-                var cnt = MakeText(bg.transform, "", bodyFont, 26, Off, new Vector2(1f, 0f), new Vector2(-12, 8), new Vector2(150, 34), TextAnchor.LowerRight);
+                var cnt = MakeText(bg.transform, "", bodyFont, 24, Off, new Vector2(1f, 0f), new Vector2(-10, 6), new Vector2(130, 32), TextAnchor.LowerRight);
                 cnt.rectTransform.pivot = new Vector2(1f, 0f);
                 slots.Add(new Slot { item = item, bg = bg, icon = icon, count = cnt });
             }

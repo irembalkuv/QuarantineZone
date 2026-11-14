@@ -318,14 +318,15 @@ namespace QuarantineZone.EditorTools
                 fUI, 24, new Color(0.8f, 0.8f, 0.75f, 0.8f), new Vector2(0.5f, 0f), new Vector2(0, 40), new Vector2(1800, 40), TextAnchor.MiddleCenter);
 
             // options panel
-            var opt = Img("Options Panel", canvas.transform, S("ui_panel_options"), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(800, 520), true);
+            var optRoot = FullImg("Options Root", canvas.transform, null, new Color(0f, 0f, 0f, 0.8f));
+            var opt = Img("Options Panel", optRoot.transform, S("ui_panel_options"), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(800, 520), true);
             opt.type = Image.Type.Sliced;
             Txt("Volume Label", opt.transform, "MASTER VOLUME", fUI, 34, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0, 110), new Vector2(600, 50), TextAnchor.MiddleCenter);
             menu.volumeSlider = MakeSlider(opt.transform, new Vector2(0, 60), 0f, 1f);
             Txt("Sens Label", opt.transform, "MOUSE SENSITIVITY", fUI, 34, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0, -20), new Vector2(600, 50), TextAnchor.MiddleCenter);
             menu.sensitivitySlider = MakeSlider(opt.transform, new Vector2(0, -70), 0.2f, 3f);
             Btn("Back", opt.transform, "ui_button_normal", "ui_button_hover", new Vector2(0.5f, 0.5f), new Vector2(0, -170), new Vector2(360, 80), menu.CloseOptions, "BACK");
-            menu.optionsPanel = opt.gameObject;
+            menu.optionsPanel = optRoot.gameObject;
 
             EditorSceneManager.SaveScene(SceneManager.GetActiveScene(), ScenesDir + "/Welcome.unity");
         }
@@ -490,7 +491,7 @@ namespace QuarantineZone.EditorTools
             var z3 = AddEnemy(enemies, "char_enemy_normal", "Zombie Alley", new Vector3(22.5f, 0f, -10.5f), 90f, zombieAC, false);
             var z4 = AddEnemy(enemies, "char_enemy_normal", "Zombie Patrol 2", new Vector3(-3f, 0f, 16f), 0f, zombieAC, false);
             z4.waypoints = new[] { WP(wp, -3f, 16f), WP(wp, 3.5f, 27f), WP(wp, -4f, 28f) };
-            var f1 = AddEnemy(enemies, "char_enemy_fast", "Fast Zombie", new Vector3(0.5f, 0f, 29.5f), 180f, zombieAC, true);
+            var f1 = AddEnemy(enemies, "char_enemy_normal", "Zombie Market Entrance", new Vector3(0.5f, 0f, 29.5f), 180f, zombieAC, false); // GDD: the first fast enemy appears in the Supermarket (Level 2)
 
             // ---- tutorial triggers + exit ----
             var trig = new GameObject("Triggers").transform;

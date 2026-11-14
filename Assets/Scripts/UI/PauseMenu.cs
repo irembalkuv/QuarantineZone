@@ -36,6 +36,7 @@ namespace QuarantineZone
 
         public void Resume()
         {
+            WeaponController.BlockInput();
             Click();
             paused = false;
             if (panel) panel.SetActive(false);

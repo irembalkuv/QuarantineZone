@@ -41,6 +41,9 @@ namespace QuarantineZone
         public bool IsReloading { get; private set; }
 
         float nextAttack;
+        static float blockUntil;
+        /// <summary>Ignore attack clicks briefly (used after clicking a UI button such as Resume).</summary>
+        public static void BlockInput(float seconds = 0.3f) { blockUntil = Time.unscaledTime + seconds; }
         Vector3 knifeRest, pistolRest;
         GameHUD hud;
 
@@ -72,7 +75,7 @@ namespace QuarantineZone
             if (kb.digit2Key.wasPressedThisFrame) Select(WeaponType.Pistol);
             if (kb.rKey.wasPressedThisFrame && Current == WeaponType.Pistol) StartCoroutine(Reload());
 
-            if (mouse.leftButton.wasPressedThisFrame && Time.time >= nextAttack && !IsReloading)
+            if (mouse.leftButton.wasPressedThisFrame && Time.time >= nextAttack && !IsReloading && Time.unscaledTime >= blockUntil)
             {
                 if (Current == WeaponType.Pistol) FirePistol();
                 else SwingKnife();
