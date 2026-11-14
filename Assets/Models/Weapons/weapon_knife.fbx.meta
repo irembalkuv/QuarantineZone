@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Knife Texture
-    second: {fileID: 2100000, guid: 1e093c23dcfeff7468fee5a8f3f3ccc3, type: 2}
+    second: {fileID: 2100000, guid: b54d768cbf9d9644da2c5a3b77d0091d, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

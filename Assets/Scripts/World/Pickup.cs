@@ -1,0 +1,64 @@
+using UnityEngine;
+
+namespace QuarantineZone
+{
+    public enum PickupType { Bandage, PistolAmmo, Battery, Bottle, Can, Note }
+
+    /// <summary>A loot item on the ground (GDD loot table). Collected with E.</summary>
+    public class Pickup : MonoBehaviour
+    {
+        public PickupType type;
+        public int amount = 1;
+        public string displayName = "Item";
+        [TextArea(4, 12)] public string noteTitle;
+        [TextArea(6, 20)] public string noteText;
+        public AudioClip pickupClip;
+
+        float bobOffset;
+        Vector3 basePos;
+
+        void Start()
+        {
+            basePos = transform.position;
+            bobOffset = Random.value * 10f;
+        }
+
+        void Update()
+        {
+            // small idle bob so loot is easier to spot in the dark
+            transform.position = basePos + Vector3.up * (Mathf.Sin(Time.time * 2f + bobOffset) * 0.02f);
+        }
+
+        public string PromptText()
+        {
+            return (type == PickupType.Note ? "Read " : "Pick up ") + displayName;
+        }
+
+        public void Collect(GameObject player)
+        {
+            var inv = player.GetComponent<PlayerInventory>();
+            var weapons = player.GetComponent<WeaponController>();
+            var light = player.GetComponentInChildren<Flashlight>();
+            var hud = FindAnyObjectByType<GameHUD>();
+            string msg = null;
+
+            switch (type)
+            {
+                case PickupType.Bandage: inv.bandages += amount; msg = "+" + amount + " Bandage  (H to use)"; break;
+                case PickupType.PistolAmmo: weapons.AddAmmo(amount); msg = "+" + amount + " pistol rounds"; break;
+                case PickupType.Battery:
+                    if (light != null && !light.Recharge(100f)) { if (hud) hud.ShowMessage("Flashlight battery is full"); return; }
+                    msg = "Flashlight recharged"; break;
+                case PickupType.Bottle: inv.bottles += amount; msg = "+1 Bottle  (G to throw)"; break;
+                case PickupType.Can: inv.cans += amount; msg = "+1 Can  (G to throw)"; break;
+                case PickupType.Note:
+                    inv.notesFound++;
+                    if (hud) hud.ShowNote(noteTitle, noteText);
+                    break;
+            }
+            if (hud && msg != null) hud.ShowMessage(msg);
+            if (pickupClip != null) AudioSource.PlayClipAtPoint(pickupClip, transform.position, 0.8f);
+            Destroy(gameObject);
+        }
+    }
+}
