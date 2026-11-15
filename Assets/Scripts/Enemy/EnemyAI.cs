@@ -244,6 +244,15 @@ namespace QuarantineZone
             SetState(EnemyState.Chase);
         }
 
+        /// <summary>Makes the enemy rush to a position (used by scripted scare moments).</summary>
+        public void Alert(Vector3 pos)
+        {
+            if (State == EnemyState.Dead) return;
+            lastKnownPos = pos;
+            PlayVoice(alertClip);
+            SetState(EnemyState.Chase);
+        }
+
         public void SilentTakedown()
         {
             Health = 0f;

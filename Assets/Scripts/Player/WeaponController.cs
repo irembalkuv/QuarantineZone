@@ -53,7 +53,7 @@ namespace QuarantineZone
             if (knifeModel) knifeRest = knifeModel.transform.localPosition;
             if (pistolModel) pistolRest = pistolModel.transform.localPosition;
             if (muzzleFlash) muzzleFlash.enabled = false;
-            Select(WeaponType.Pistol);
+            Select(WeaponType.Knife);   // stealth game: start with the silent knife
         }
 
         public void Select(WeaponType w)

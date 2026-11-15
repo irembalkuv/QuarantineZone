@@ -2,10 +2,10 @@ using UnityEngine;
 
 namespace QuarantineZone
 {
-    public enum PickupType { Bandage, PistolAmmo, Battery, Bottle, Can, Note }
+    public enum PickupType { Bandage, PistolAmmo, Battery, Bottle, Can, Note, Key }
 
     /// <summary>A loot item on the ground (GDD loot table). Collected with E.</summary>
-    public class Pickup : MonoBehaviour
+    public class Pickup : MonoBehaviour, IInteractable
     {
         public PickupType type;
         public int amount = 1;
@@ -34,6 +34,8 @@ namespace QuarantineZone
             return (type == PickupType.Note ? "Read " : "Pick up ") + displayName;
         }
 
+        public void Interact(GameObject player) { Collect(player); }
+
         public void Collect(GameObject player)
         {
             var inv = player.GetComponent<PlayerInventory>();
@@ -53,6 +55,10 @@ namespace QuarantineZone
                     break;
                 case PickupType.Bottle: inv.bottles += amount; msg = "+1 Bottle  (G to throw)"; break;
                 case PickupType.Can: inv.cans += amount; msg = "+1 Can  (G to throw)"; break;
+                case PickupType.Key:
+                    inv.hasMarketKey = true; msg = "Found the MARKET 24 shutter key";
+                    if (hud) { hud.SetObjective("Return to the supermarket and open the shutter"); hud.ShowHint("Go back to the supermarket at the end of the main street and press E at the shutter."); }
+                    break;
                 case PickupType.Note:
                     inv.AddNote(noteTitle, noteText);
                     if (hud) hud.ShowNote(noteTitle, noteText);
