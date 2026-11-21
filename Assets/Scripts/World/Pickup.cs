@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace QuarantineZone
 {
-    public enum PickupType { Bandage, PistolAmmo, Battery, Bottle, Can, Note, Key }
+    public enum PickupType { Bandage, PistolAmmo, Battery, Bottle, Can, Note, Key, Shotgun, ShotgunAmmo }
 
     /// <summary>A loot item on the ground (GDD loot table). Collected with E.</summary>
     public class Pickup : MonoBehaviour, IInteractable
@@ -58,6 +58,13 @@ namespace QuarantineZone
                 case PickupType.Key:
                     inv.hasMarketKey = true; msg = "Found the MARKET 24 shutter key";
                     if (hud) { hud.SetObjective("Return to the supermarket and open the shutter"); hud.ShowHint("Go back to the supermarket at the end of the main street and press E at the shutter."); }
+                    break;
+                case PickupType.Shotgun:
+                    weapons.GiveShotgun(amount); msg = "Picked up the SHOTGUN  (3)  -  R reloads shell by shell";
+                    if (hud) hud.ShowHint("Shotgun: devastating up close, useless far away - and the loudest thing down here.");
+                    break;
+                case PickupType.ShotgunAmmo:
+                    weapons.AddShells(amount); msg = "+" + amount + " shotgun shells";
                     break;
                 case PickupType.Note:
                     inv.AddNote(noteTitle, noteText);

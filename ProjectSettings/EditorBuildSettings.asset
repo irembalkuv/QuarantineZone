@@ -14,5 +14,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GameOver.unity
     guid: c42ee1241589a6944a530e719229a495
+  - enabled: 1
+    path: Assets/Scenes/Level3_Dungeon.unity
+    guid: 0d63c24236dbbcf4fb73910f073e46fd
+  - enabled: 1
+    path: Assets/Scenes/Level4_Laboratory.unity
+    guid: 6d12117a92d85cb4ab878b22bcfaf1cb
+  - enabled: 1
+    path: Assets/Scenes/Ending.unity
+    guid: b1accdb2febc8db43808003dabbce89b
+  - enabled: 1
+    path: Assets/Scenes/Level2_Supermarket.unity
+    guid: 46330068400dd0b4ca16bc3ad5b662f1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

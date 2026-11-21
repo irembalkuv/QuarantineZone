@@ -68,6 +68,7 @@ namespace QuarantineZone
             if (weapons && ammoText)
             {
                 if (weapons.Current == WeaponType.Knife) ammoText.text = "KNIFE";
+                else if (weapons.Current == WeaponType.Shotgun) ammoText.text = weapons.IsReloading ? "RELOADING..." : weapons.shellsInGun + " / " + weapons.reserveShells;
                 else ammoText.text = weapons.IsReloading ? "RELOADING..." : weapons.ammoInMag + " / " + weapons.reserveAmmo;
             }
             if (inventory && itemsText)
@@ -96,7 +97,7 @@ namespace QuarantineZone
                 CloseNote();
 
             var mouse = Mouse.current;
-            if (weapons && mouse != null && mouse.leftButton.wasPressedThisFrame && weapons.Current == WeaponType.Pistol && weapons.ammoInMag > 0)
+            if (weapons && mouse != null && mouse.leftButton.wasPressedThisFrame && ((weapons.Current == WeaponType.Pistol && weapons.ammoInMag > 0) || (weapons.Current == WeaponType.Shotgun && weapons.shellsInGun > 0)))
                 weaponsLastShot = Time.time;
         }
 

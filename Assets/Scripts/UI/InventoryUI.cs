@@ -23,6 +23,7 @@ namespace QuarantineZone
         public Font bodyFont;
         public Sprite panelSprite, slotSprite, slotSelectedSprite, buttonSprite, buttonHoverSprite;
         public Sprite iconKnife, iconPistol, iconBandage, iconBottle, iconCan, iconBattery, iconNote, iconKey;
+        public Sprite iconShotgun;
 
         [Header("Audio")]
         public AudioSource uiSource;
@@ -30,7 +31,7 @@ namespace QuarantineZone
 
         public static bool IsOpen { get; private set; }
 
-        enum Item { Knife, Pistol, Bandage, Bottle, Can, Battery, Key }
+        enum Item { Knife, Pistol, Bandage, Bottle, Can, Battery, Key, Shotgun }
 
         class Slot { public Item item; public Image bg; public Image icon; public Text count; }
 
@@ -103,6 +104,7 @@ namespace QuarantineZone
                 case Item.Can: return inventory ? inventory.cans : 0;
                 case Item.Battery: return inventory ? inventory.batteries : 0;
                 case Item.Key: return inventory && inventory.hasMarketKey ? 1 : 0;
+                case Item.Shotgun: return weapons && weapons.hasShotgun ? 1 : 0;
             }
             return 0;
         }
@@ -112,6 +114,7 @@ namespace QuarantineZone
             if (i == Item.Knife) return "";
             if (i == Item.Key) return "";
             if (i == Item.Pistol) return weapons ? weapons.ammoInMag + "/" + weapons.reserveAmmo : "";
+            if (i == Item.Shotgun) return weapons && weapons.hasShotgun ? weapons.shellsInGun + "/" + weapons.reserveShells : "";
             return "x" + Count(i);
         }
 
@@ -125,6 +128,7 @@ namespace QuarantineZone
                 case Item.Bottle: return "GLASS BOTTLE";
                 case Item.Can: return "EMPTY CAN";
                 case Item.Key: return Count(Item.Key) > 0 ? "SHOP KEY" : "EMPTY SLOT";
+                case Item.Shotgun: return Count(Item.Shotgun) > 0 ? "PUMP SHOTGUN" : "EMPTY SLOT";
                 default: return "BATTERY";
             }
         }
@@ -139,6 +143,7 @@ namespace QuarantineZone
                 case Item.Bottle: return "Throw it to make a loud crash. Enemies go to check the noise.  [G]";
                 case Item.Can: return "A quieter distraction than a bottle. Thrown with [G].";
                 case Item.Key: return Count(Item.Key) > 0 ? "Spare key to the MARKET 24 rolling shutter. Use it at the supermarket entrance." : "Nothing here yet.";
+                case Item.Shotgun: return Count(Item.Shotgun) > 0 ? "6 shells, 8 pellets per shot. Devastating up close, weak at range. The loudest weapon you have.  [3]  R = reload shell by shell" : "Nothing here yet.";
                 default: return "Fully recharges the flashlight.";
             }
         }
@@ -148,6 +153,7 @@ namespace QuarantineZone
             switch (i)
             {
                 case Item.Knife: case Item.Pistol: return weapons && weapons.Current == (i == Item.Knife ? WeaponType.Knife : WeaponType.Pistol) ? "EQUIPPED" : "EQUIP";
+                case Item.Shotgun: return weapons && weapons.Current == WeaponType.Shotgun ? "EQUIPPED" : "EQUIP";
                 case Item.Bandage: case Item.Battery: return "USE";
                 default: return null;
             }
@@ -168,6 +174,7 @@ namespace QuarantineZone
             {
                 case Item.Knife: if (weapons) weapons.Select(WeaponType.Knife); break;
                 case Item.Pistol: if (weapons) weapons.Select(WeaponType.Pistol); break;
+                case Item.Shotgun: if (weapons) weapons.Select(WeaponType.Shotgun); break;
                 case Item.Bandage: if (inventory) inventory.UseBandage(); break;
                 case Item.Battery: if (inventory) inventory.UseBattery(); break;
             }
@@ -190,7 +197,7 @@ namespace QuarantineZone
                 int c = Count(s.item);
                 s.bg.sprite = s.item == selected ? slotSelectedSprite : slotSprite;
                 s.count.text = CountLabel(s.item);
-                var col = s.icon.color; col.a = c > 0 ? 1f : (s.item == Item.Key ? 0f : 0.3f); s.icon.color = col;
+                var col = s.icon.color; col.a = c > 0 ? 1f : (s.item == Item.Key || s.item == Item.Shotgun ? 0f : 0.3f); s.icon.color = col;
             }
             detailName.text = Name(selected);
             detailDesc.text = Desc(selected);
@@ -238,11 +245,9 @@ namespace QuarantineZone
             // the panel sprite already has the "INVENTORY" title printed on it
             MakeText(p, "Tab / Esc - close", bodyFont, 24, new Color(0.75f, 0.75f, 0.7f), new Vector2(0.5f, 0f), new Vector2(0, 40), new Vector2(600, 36), TextAnchor.MiddleCenter);
 
-            // GDD: 8 inventory slots (4 x 2). Level 1 uses 7 of them (the key slot fills when the shop key is found)
-            var items = new[] { Item.Knife, Item.Pistol, Item.Bandage, Item.Bottle, Item.Can, Item.Battery, Item.Key };
-            var icons = new[] { iconKnife, iconPistol, iconBandage, iconBottle, iconCan, iconBattery, iconKey };
-            for (int i = 7; i < 8; i++)
-                MakeImage(p, slotSprite, c, new Vector2(-600 + (i % 4) * 165, 175 - (i / 4) * 165), new Vector2(150, 150)).color = new Color(1f, 1f, 1f, 0.45f);
+            // GDD: 8 inventory slots (4 x 2). The key and shotgun slots fill when those items are found
+            var items = new[] { Item.Knife, Item.Pistol, Item.Bandage, Item.Bottle, Item.Can, Item.Battery, Item.Key, Item.Shotgun };
+            var icons = new[] { iconKnife, iconPistol, iconBandage, iconBottle, iconCan, iconBattery, iconKey, iconShotgun };
             for (int i = 0; i < items.Length; i++)
             {
                 int col = i % 4, row = i / 4;
