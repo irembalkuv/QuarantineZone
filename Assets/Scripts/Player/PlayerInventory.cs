@@ -18,6 +18,7 @@ namespace QuarantineZone
         public int cans;
         public int batteries;
         public bool hasMarketKey;
+        public bool hasStorageKey;
         public List<NoteEntry> notes = new List<NoteEntry>();
         public int notesFound { get { return notes.Count; } }
         public float bandageHeal = 25f;
