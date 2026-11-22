@@ -2667,8 +2667,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuarantineZone.LevelExit
   completeClip: {fileID: 8300000, guid: fe81cd9749408154da4c417f58daf6f2, type: 3}
   nextScene: 
-  showPanel: 0
   panelTime: 2.5
+  showPanel: 0
 --- !u!65 &212167656
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4227,7 +4227,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7239068123445802494, guid: b98ae081ca971ad4c9f56ae2332da1bd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -18.848
+      value: -19.056
       objectReference: {fileID: 0}
     - target: {fileID: 7239068123445802494, guid: b98ae081ca971ad4c9f56ae2332da1bd, type: 3}
       propertyPath: m_LocalPosition.y
