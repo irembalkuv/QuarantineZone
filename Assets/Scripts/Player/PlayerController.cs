@@ -78,6 +78,7 @@ namespace QuarantineZone
 
             // ---- look ----
             Vector2 delta = mouse.delta.ReadValue() * lookSensitivity * GameState.MouseSensitivity;
+            if (Time.timeSinceLevelLoad < 0.4f || delta.sqrMagnitude > 2500f) delta = Vector2.zero; // ignore the cursor jump when the game starts / the window gets focus
             transform.Rotate(0f, delta.x, 0f);
             pitch = Mathf.Clamp(pitch - delta.y, -80f, 80f);
             cameraRoot.localEulerAngles = new Vector3(pitch, 0f, 0f);

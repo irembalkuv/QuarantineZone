@@ -2,7 +2,9 @@ using UnityEngine;
 
 namespace QuarantineZone
 {
-    public enum PickupType { Bandage, PistolAmmo, Battery, Bottle, Can, Note, Key, StorageKey}
+
+    public enum PickupType { Bandage, PistolAmmo, Battery, Bottle, Can, Note, Key, Shotgun, ShotgunAmmo, StorageKey}
+
 
     /// <summary>A loot item on the ground (GDD loot table). Collected with E.</summary>
     public class Pickup : MonoBehaviour, IInteractable
@@ -62,6 +64,13 @@ namespace QuarantineZone
                 case PickupType.StorageKey:
                     inv.hasStorageKey = true; msg = "Found the Storage Key";
                     if (hud) { hud.SetObjective("Return to the storage"); }
+                    break;
+                case PickupType.Shotgun:
+                    weapons.GiveShotgun(amount); msg = "Picked up the SHOTGUN  (3)  -  R reloads shell by shell";
+                    if (hud) hud.ShowHint("Shotgun: devastating up close, useless far away - and the loudest thing down here.");
+                    break;
+                case PickupType.ShotgunAmmo:
+                    weapons.AddShells(amount); msg = "+" + amount + " shotgun shells";
                     break;
                 case PickupType.Note:
                     inv.AddNote(noteTitle, noteText);

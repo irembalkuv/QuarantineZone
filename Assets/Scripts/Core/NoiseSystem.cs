@@ -25,6 +25,23 @@ namespace QuarantineZone
         public const string MainMenuScene = "Welcome";
         public const string Level1Scene = "Level1_Streets";
         public const string GameOverScene = "GameOver";
+        public const string Level2Scene = "Level2_Supermarket";
+        public const string Level3Scene = "Level3_Dungeon";
+        public const string Level4Scene = "Level4_Laboratory";
+        public const string EndingScene = "Ending";
+
+        /// <summary>Order of the levels: Streets -> Supermarket -> Dungeon -> Laboratory -> Ending.</summary>
+        public static string NextLevel(string current)
+        {
+            switch (current)
+            {
+                case Level1Scene: return Level2Scene;
+                case Level2Scene: return Level3Scene;
+                case Level3Scene: return Level4Scene;
+                case Level4Scene: return EndingScene;
+                default: return null;
+            }
+        }
 
         public static string LastLevel = Level1Scene;
 

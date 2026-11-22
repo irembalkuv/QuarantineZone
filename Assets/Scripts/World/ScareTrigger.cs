@@ -24,6 +24,14 @@ namespace QuarantineZone
             StartCoroutine(Run(other.transform));
         }
 
+        /// <summary>Starts the scare from code (for example when an item is picked up).</summary>
+        public void Fire(Transform player)
+        {
+            if (fired) return;
+            fired = true;
+            StartCoroutine(Run(player));
+        }
+
         IEnumerator Run(Transform player)
         {
             // flicker, then darkness
