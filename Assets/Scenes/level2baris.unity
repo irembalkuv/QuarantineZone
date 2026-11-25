@@ -5351,7 +5351,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1078286161}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cf78082c43a9664097fecd44f6fdeba, type: 3}
+  m_Script: {fileID: 11500000, guid: b6fbb936f2ad669499badbb207dbb07c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuarantineZone.LockedDoor
   hinge: {fileID: 794951625}
