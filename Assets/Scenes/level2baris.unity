@@ -3240,7 +3240,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9416421e32f9d3e4ba9cf4bcb4e1724d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuarantineZone.Pickup
-  type: 7
+  type: 9
   amount: 1
   displayName: Key
   noteTitle: 
